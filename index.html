@@ -1,90 +1,350 @@
-<!DOCTYPE html>
-<html lang="ms">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PTP Tools</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="apple-touch-icon" sizes="180x180" href="./assets/favicon/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon/favicon-16x16.png">
-    <link rel="manifest" href="./assets/favicon/site.webmanifest">
-</head>
-<body>
-    <div class="container">
-        <header>
-            <h1>Kalkulator Indeks Entomologi Aedes</h1>
-            <p>Pengiraan pantas untuk Aedes Index, Breteau Index & Container Index</p>
-        </header>
-
-        <!-- input section -->
-        <section class="input-section">
-            <div class="section-title">1. Masukkan Data Pemeriksaan</div>
-            
-            <div class="input-grid">
-                <div class="form-group">
-                    <label for="premisDiperiksa">Jumlah Premis Diperiksa</label>
-                    <input type="number" id="premisDiperiksa" min="0" placeholder="Contoh: 100">
-                </div>
-
-                <div class="form-group">
-                    <label for="premisPositif">Jumlah Premis Positif</label>
-                    <input type="number" id="premisPositif" min="0" placeholder="Contoh: 5">
-                </div>
-
-                <div class="form-group">
-                    <label for="bekasDiperiksa">Jumlah Bekas Diperiksa</label>
-                    <input type="number" id="bekasDiperiksa" min="0" placeholder="Contoh: 250">
-                </div>
-
-                <div class="form-group">
-                    <label for="bekasPositif">Jumlah Bekas Positif</label>
-                    <input type="number" id="bekasPositif" min="0" placeholder="Contoh: 12">
-                </div>
+<!doctype html>
+<html lang="ms" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f3f7fa" />
+    <title>PKA Tools | Kalkulator Indeks Entomologi</title>
+    <script>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem("pka-theme") || "light";
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="assets/favicon/favicon.ico" sizes="any" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="assets/favicon/favicon-32x32.png"
+    />
+    <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png" />
+    <link rel="manifest" href="assets/favicon/site.webmanifest" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="shell bar">
+        <a class="brand" href="./" aria-label="PKA Tools"
+          ><img
+            src="assets/favicon/logo.png"
+            width="48"
+            height="48"
+            alt=""
+          /><span
+            >PKA <b>Tools</b
+          ></a
+        >
+        <div class="controls">
+          <nav class="tool-nav" aria-label="Tools">
+            <button
+              id="tool-toggle"
+              class="secondary tool-toggle"
+              aria-expanded="false"
+              aria-controls="tool-menu"
+            >
+              <span data-t="tools">Alat</span
+              ><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
+            </button>
+            <div id="tool-menu" class="tool-menu" hidden>
+              <a href="#entomology" data-t="navEnt"></a
+              ><a href="#units" data-t="navUnits"></a
+              ><a href="#dates" data-t="navDates"></a>
             </div>
-
-            <p id="warningMsg" class="warning-message"></p>
-
-            <div class="button-group">
-                <button type="button" id="btnKira" class="btn-calculate">Kira Indeks</button>
-                <button type="button" id="btnReset" class="btn-reset">Set Semula</button>
+          </nav>
+          <div class="language" role="group" aria-label="Bahasa / Language">
+            <button id="ms" type="button" aria-pressed="true">BM</button
+            ><button id="en" type="button" aria-pressed="false">EN</button>
+          </div>
+          <button
+            class="theme"
+            id="theme"
+            type="button"
+            aria-label="Tukar tema"
+            title="Tukar tema"
+          >
+            <svg class="moon" viewBox="0 0 24 24">
+              <path
+                d="M20.9 13.3A9 9 0 0 1 10.7 3.1 9 9 0 1 0 20.9 13.3Z"
+              /></svg
+            ><svg class="sun" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="shell">
+      <div id="entomology" class="tool-page">
+        <section class="hero epi-hero">
+          <div class="hero-copy">
+            <div class="eyebrow">
+              <span></span
+              ><span data-t="eyebrow">PEMANTAUAN VEKTOR / KALKULATOR</span>
             </div>
+            <h1 data-t="title">Kalkulator Indeks Entomologi Aedes</h1>
+            <p data-t="subtitle">
+              Pengiraan AI, BI dan CI yang pantas untuk pemeriksaan pembiakan
+              Aedes di lapangan.
+            </p>
+          </div>
+          <div class="epi-card">
+            <span data-t="currentWeek">Minggu Epid Semasa jjj</span
+            ><strong id="epi-now">—</strong><small id="epi-range"></small>
+          </div>
         </section>
-
-        <!-- output section -->
-        <section class="output-section">
-            <div class="section-title">2. Keputusan Pengiraan</div>
-            
-            <div class="results-grid">
-                <!-- Aedes Index -->
-                <div class="result-card">
-                    <h3>Aedes Index (AI)</h3>
-                    <div class="result-value" id="hasilAI">0.00%</div>
-                    <span class="result-formula">(Jumlah Premis Positif ÷ Jumlah Premis Diperiksa) × 100</span>
-                </div>
-
-                <!-- Breteau Index -->
-                <div class="result-card">
-                    <h3>Breteau Index (BI)</h3>
-                    <div class="result-value" id="hasilBI">0.00</div>
-                    <span class="result-formula">(Jumlah Bekas Positif ÷ Jumlah Premis Diperiksa) × 100</span>
-                </div>
-
-                <!-- Container Index -->
-                <div class="result-card">
-                    <h3>Container Index (CI)</h3>
-                    <div class="result-value" id="hasilCI">0.00%</div>
-                    <span class="result-formula">(Jumlah Bekas Positif ÷ Jumlah Bekas Diperiksa) × 100</span>
-                </div>
+        <div class="workspace">
+          <section class="panel input-panel" aria-labelledby="input-title">
+            <div class="panel-head">
+              <div>
+                <h2 id="input-title" data-t="inputTitle">Data pemeriksaan</h2>
+                <p data-t="inputDesc">
+                  Masukkan jumlah berdasarkan hasil pemeriksaan.
+                </p>
+              </div>
             </div>
+            <form id="inspection" novalidate>
+              <div class="field-group">
+                <h3 data-t="premises">Premis</h3>
+                <div class="fields">
+                  <div>
+                    <label for="premisDiperiksa" data-t="pTotal"
+                      >Premis diperiksa</label
+                    ><input
+                      id="premisDiperiksa"
+                      type="number"
+                      min="0"
+                      step="1"
+                      inputmode="numeric"
+                      placeholder="100"
+                    />
+                  </div>
+                  <div>
+                    <label for="premisPositif" data-t="pPositive"
+                      >Premis positif</label
+                    ><input
+                      id="premisPositif"
+                      type="number"
+                      min="0"
+                      step="1"
+                      inputmode="numeric"
+                      placeholder="5"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div class="field-group">
+                <h3 data-t="containers">Bekas</h3>
+                <div class="fields">
+                  <div>
+                    <label for="bekasDiperiksa" data-t="cTotal"
+                      >Bekas diperiksa</label
+                    ><input
+                      id="bekasDiperiksa"
+                      type="number"
+                      min="0"
+                      step="1"
+                      inputmode="numeric"
+                      placeholder="250"
+                    />
+                  </div>
+                  <div>
+                    <label for="bekasPositif" data-t="cPositive"
+                      >Bekas positif</label
+                    ><input
+                      id="bekasPositif"
+                      type="number"
+                      min="0"
+                      step="1"
+                      inputmode="numeric"
+                      placeholder="12"
+                    />
+                  </div>
+                </div>
+              </div>
+              <p id="warningMsg" role="status" class="warning" hidden></p>
+              <div class="actions">
+                <button id="btnKira" class="primary" type="submit">
+                  <svg viewBox="0 0 24 24">
+                    <rect x="5" y="3" width="14" height="18" rx="2" />
+                    <path
+                      d="M8 7h8M8 11h2m4 0h2m-8 4h2m4 0h2m-8 3h2m4 0h2"
+                    /></svg
+                  ><span data-t="calculate">Kira indeks</span></button
+                ><button id="btnReset" class="secondary" type="reset">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M3 12a9 9 0 1 1 3 7M3 5v7h7" /></svg
+                  ><span data-t="reset">Set semula</span>
+                </button>
+              </div>
+            </form>
+          </section>
+          <section class="panel results" aria-labelledby="result-title">
+            <div class="panel-head">
+              <div>
+                <h2 id="result-title" data-t="results">Keputusan pengiraan</h2>
+                <p data-t="live">Dikemas kini secara automatik.</p>
+              </div>
+            </div>
+            <div class="result-list" aria-live="polite" aria-atomic="true">
+              <article class="metric">
+                <div class="metric-top">
+                  <span class="abbr">AI</span>
+                  <h3>Aedes Index</h3>
+                  <output id="hasilAI">0.00%</output>
+                </div>
+                <p data-t="aiFormula">
+                  (Premis positif ÷ Premis diperiksa) × 100
+                </p>
+              </article>
+              <article class="metric">
+                <div class="metric-top">
+                  <span class="abbr">BI</span>
+                  <h3>Breteau Index</h3>
+                  <output id="hasilBI">0.00</output>
+                </div>
+                <p data-t="biFormula">
+                  (Bekas positif ÷ Premis diperiksa) × 100
+                </p>
+              </article>
+              <article class="metric">
+                <div class="metric-top">
+                  <span class="abbr">CI</span>
+                  <h3>Container Index</h3>
+                  <output id="hasilCI">0.00%</output>
+                </div>
+                <p data-t="ciFormula">
+                  (Bekas positif ÷ Bekas diperiksa) × 100
+                </p>
+              </article>
+            </div>
+          </section>
+        </div>
+        <aside class="note">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 11v6m0-10v1" />
+          </svg>
+          <div>
+            <strong data-t="noteTitle">Nota penggunaan</strong>
+            <p data-t="note">
+              Alat bantuan pengiraan sahaja. Semak ketepatan data pemeriksaan
+              sebelum menggunakan keputusan dalam laporan rasmi.
+            </p>
+          </div>
+        </aside>
+      </div>
+      <div id="units" class="tool-page" hidden>
+        <section class="hero">
+          <div class="eyebrow" data-t="tools"></div>
+          <h1 data-t="navUnits"></h1>
+          <p data-t="unitDesc"></p>
         </section>
-        <footer>
-          <p class="centre">
-            GDenven<br>
-            ©2026 - <span id="current-year"></span>
+        <section class="panel utility">
+          <div class="fields">
+            <div>
+              <label for="category" data-t="category"></label
+              ><select id="category"></select>
+            </div>
+            <div>
+              <label for="amount" data-t="amount"></label
+              ><input id="amount" type="number" step="any" value="1" />
+            </div>
+            <div>
+              <label for="fromUnit" data-t="from"></label
+              ><select id="fromUnit"></select>
+            </div>
+            <div>
+              <label for="toUnit" data-t="to"></label
+              ><select id="toUnit"></select>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="secondary" id="swap" data-t="swap"></button
+            ><button class="secondary" id="unitReset" data-t="reset"></button>
+          </div>
+          <div class="metric utility-result">
+            <span data-t="results"></span
+            ><output id="unitResult" aria-live="polite"></output>
+          </div>
+        </section>
+      </div>
+      <div id="dates" class="tool-page" hidden>
+        <section class="hero">
+          <div class="eyebrow" data-t="tools"></div>
+          <h1 data-t="navDates"></h1>
+          <p data-t="dateDesc"></p>
+        </section>
+        <div class="date-grid">
+          <section class="panel utility">
+            <h2 data-t="weekLookup"></h2>
+            <label for="weekDate" data-t="date"></label
+            ><input id="weekDate" type="date" />
+            <div class="metric utility-result">
+              <output id="weekResult" aria-live="polite"></output
+              ><small id="weekRange"></small>
+            </div>
+            <p class="hint" data-t="weekRule"></p>
+          </section>
+          <section class="panel utility">
+            <h2 data-t="difference"></h2>
+            <div class="fields">
+              <div>
+                <label for="startDate" data-t="start"></label
+                ><input id="startDate" type="date" />
+              </div>
+              <div>
+                <label for="endDate" data-t="end"></label
+                ><input id="endDate" type="date" />
+              </div>
+            </div>
+            <div class="metric utility-result">
+              <output id="diffResult" aria-live="polite"></output>
+            </div>
+            <p class="hint" data-t="diffRule"></p>
+          </section>
+          <section class="panel utility">
+            <h2 data-t="offset"></h2>
+            <div class="fields">
+              <div>
+                <label for="baseDate" data-t="date"></label
+                ><input id="baseDate" type="date" />
+              </div>
+              <div>
+                <label for="dayOffset" data-t="daysOffset"></label
+                ><input id="dayOffset" type="number" step="1" value="7" />
+              </div>
+            </div>
+            <div class="metric utility-result">
+              <output id="offsetResult" aria-live="polite"></output>
+            </div>
+            <p class="hint" data-t="offsetRule"></p>
+          </section>
+        </div>
+        <div class="actions">
+          <button id="dateReset" class="secondary" data-t="reset"></button>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <div class="shell footer-inner">
+        <div>
+          <strong>PKA Tools</strong>
+          <p data-t="footer">
+            Utiliti pengiraan untuk Pembantu Kesihatan Awam.
           </p>
-        </footer>
-    </div>
-    <script src="./js/calculate.js"></script>
+        </div>
+        <div class="credit">
+          <span data-t="credit">Dibangunkan oleh Tidak Tau</span
+          ><span>© <span id="current-year">2026</span> PKA Tools</span>
+        </div>
+      </div>
+    </footer>
     <script src="index.js"></script>
-</body>
+    <script src="js/calculate.js"></script>
+    <script src="js/tools.js"></script>
+  </body>
+</html>
