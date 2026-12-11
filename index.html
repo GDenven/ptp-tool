@@ -48,8 +48,7 @@
             </button>
             <div id="tool-menu" class="tool-menu" hidden>
               <a href="#entomology" data-t="navEnt"></a
-              ><a href="#units" data-t="navUnits"></a
-              ><a href="#dates" data-t="navDates"></a>
+              ><a href="#units" data-t="navUnits"></a>
             </div>
           </nav>
           <div class="language" role="group" aria-label="Bahasa / Language">
@@ -92,7 +91,7 @@
             </p>
           </div>
           <div class="epi-card">
-            <span data-t="currentWeek">Minggu Epid Semasa jjj</span
+            <span data-t="currentWeek">Minggu Epid Semasa</span
             ><strong id="epi-now">—</strong><small id="epi-range"></small>
           </div>
         </section>
@@ -271,62 +270,6 @@
             ><output id="unitResult" aria-live="polite"></output>
           </div>
         </section>
-      </div>
-      <div id="dates" class="tool-page" hidden>
-        <section class="hero">
-          <div class="eyebrow" data-t="tools"></div>
-          <h1 data-t="navDates"></h1>
-          <p data-t="dateDesc"></p>
-        </section>
-        <div class="date-grid">
-          <section class="panel utility">
-            <h2 data-t="weekLookup"></h2>
-            <label for="weekDate" data-t="date"></label
-            ><input id="weekDate" type="date" />
-            <div class="metric utility-result">
-              <output id="weekResult" aria-live="polite"></output
-              ><small id="weekRange"></small>
-            </div>
-            <p class="hint" data-t="weekRule"></p>
-          </section>
-          <section class="panel utility">
-            <h2 data-t="difference"></h2>
-            <div class="fields">
-              <div>
-                <label for="startDate" data-t="start"></label
-                ><input id="startDate" type="date" />
-              </div>
-              <div>
-                <label for="endDate" data-t="end"></label
-                ><input id="endDate" type="date" />
-              </div>
-            </div>
-            <div class="metric utility-result">
-              <output id="diffResult" aria-live="polite"></output>
-            </div>
-            <p class="hint" data-t="diffRule"></p>
-          </section>
-          <section class="panel utility">
-            <h2 data-t="offset"></h2>
-            <div class="fields">
-              <div>
-                <label for="baseDate" data-t="date"></label
-                ><input id="baseDate" type="date" />
-              </div>
-              <div>
-                <label for="dayOffset" data-t="daysOffset"></label
-                ><input id="dayOffset" type="number" step="1" value="7" />
-              </div>
-            </div>
-            <div class="metric utility-result">
-              <output id="offsetResult" aria-live="polite"></output>
-            </div>
-            <p class="hint" data-t="offsetRule"></p>
-          </section>
-        </div>
-        <div class="actions">
-          <button id="dateReset" class="secondary" data-t="reset"></button>
-        </div>
       </div>
     </main>
     <footer>

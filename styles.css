@@ -559,6 +559,9 @@ footer {
   flex: 0 0 auto;
   min-width: 185px;
   display: grid;
+  text-align: center;
+  justify-items: center;
+  align-content: center;
   gap: 5px;
   padding: 18px 20px;
   border: 1px solid #ffffff35;
@@ -604,15 +607,8 @@ footer {
 .hint {
   margin-top: 12px;
 }
-.date-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-}
-.date-grid .utility:last-child {
-  grid-column: 1/-1;
-  max-width: none;
-}
+
+
 select {
   font: inherit;
   width: 100%;
@@ -627,10 +623,6 @@ select:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
-input[type="date"] {
-  font-size: 15px;
-  min-width: 0;
-}
 @media (max-width: 700px) {
   .epi-hero {
     flex-wrap: wrap;
@@ -644,10 +636,7 @@ input[type="date"] {
   .epi-card strong {
     font-size: 28px;
   }
-  .date-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
+
   .bar {
     flex-wrap: wrap;
     padding-block: 12px;

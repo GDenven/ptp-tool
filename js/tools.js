@@ -2,7 +2,6 @@ Object.assign(translations.ms, {
   tools: "Tools",
   navEnt: "Indeks Entomologi",
   navUnits: "Penukar Unit",
-  navDates: "Kalkulator Tarikh",
   currentWeek: "Minggu Epid Semasa",
   unitDesc: "Tukar unit ukuran dengan pantas.",
   category: "Kategori",
@@ -10,25 +9,11 @@ Object.assign(translations.ms, {
   from: "Daripada",
   to: "Kepada",
   swap: "Tukar arah",
-  dateDesc: "Semak minggu epidemiologi dan kira tempoh atau tarikh.",
-  weekLookup: "Semak minggu epidemiologi",
-  date: "Tarikh",
-  difference: "Bilangan hari antara tarikh",
-  start: "Tarikh mula",
-  end: "Tarikh akhir",
-  offset: "Tambah atau tolak hari",
-  daysOffset: "Bilangan hari",
-  weekRule: "Minggu bermula Ahad; minggu pertama mengandungi 4 Januari.",
-  diffRule:
-    "Perbezaan hari tanpa mengira hari mula; nilai negatif jika tarikh akhir lebih awal.",
-  offsetRule: "Gunakan nombor negatif untuk menolak hari.",
-  days: "hari",
 });
 Object.assign(translations.en, {
   tools: "Tools",
   navEnt: "Entomological Indices",
   navUnits: "Unit Converter",
-  navDates: "Date Calculator",
   currentWeek: "Current Epid Week",
   unitDesc: "Quickly convert measurement units.",
   category: "Category",
@@ -36,19 +21,6 @@ Object.assign(translations.en, {
   from: "From",
   to: "To",
   swap: "Swap units",
-  dateDesc: "Look up epidemiological weeks and calculate dates or durations.",
-  weekLookup: "Epidemiological week lookup",
-  date: "Date",
-  difference: "Days between dates",
-  start: "Start date",
-  end: "End date",
-  offset: "Add or subtract days",
-  daysOffset: "Number of days",
-  weekRule: "Weeks start on Sunday; week one contains January 4.",
-  diffRule:
-    "Elapsed days excluding the start date; negative if the end date is earlier.",
-  offsetRule: "Use a negative number to subtract days.",
-  days: "days",
 });
 const el = (id) => document.getElementById(id);
 const day = 86400000;
@@ -83,20 +55,12 @@ function dateText(d) {
     timeZone: "UTC",
   }).format(d);
 }
-function weekText(e) {
-  return (
-    (language === "ms" ? "ME " : "EW ") +
-    String(e.w).padStart(2, "0") +
-    "/" +
-    e.y
-  );
-}
 function rangeText(e) {
   return dateText(e.a) + " – " + dateText(e.b);
 }
 function updateNow() {
   const e = epiWeek(parseDate(todayMY()));
-  el("epi-now").textContent = weekText(e);
+  el("epi-now").textContent = String(e.w);
   el("epi-range").textContent = rangeText(e);
 }
 const categories = {
@@ -223,45 +187,12 @@ function convert() {
       (b === "fraction" ? "" : b)
     : "—";
 }
-function updateDates() {
-  const a = parseDate(el("weekDate").value);
-  if (Number.isFinite(+a)) {
-    const e = epiWeek(a);
-    el("weekResult").textContent = weekText(e);
-    el("weekRange").textContent = rangeText(e);
-  } else {
-    el("weekResult").textContent = "—";
-    el("weekRange").textContent = "";
-  }
-  const diff =
-    (parseDate(el("endDate").value) - parseDate(el("startDate").value)) / day;
-  el("diffResult").textContent = Number.isFinite(diff)
-    ? diff + " " + t("days")
-    : "—";
-  const n = Number(el("dayOffset").value),
-    base = parseDate(el("baseDate").value),
-    out = new Date(+base + n * day);
-  el("offsetResult").textContent =
-    el("dayOffset").value !== "" &&
-    Number.isSafeInteger(n) &&
-    Number.isFinite(+out) &&
-    out.getUTCFullYear() >= 1 &&
-    out.getUTCFullYear() <= 9999
-      ? dateText(out)
-      : "—";
-}
-function resetDates() {
-  for (const id of ["weekDate", "startDate", "endDate", "baseDate"])
-    el(id).value = todayMY();
-  el("dayOffset").value = 7;
-  updateDates();
-}
 function menu(open) {
   el("tool-menu").hidden = !open;
   el("tool-toggle").setAttribute("aria-expanded", String(open));
 }
 function route() {
-  const ids = ["entomology", "units", "dates"];
+  const ids = ["entomology", "units"];
   const id = ids.includes(location.hash.slice(1))
     ? location.hash.slice(1)
     : "entomology";
@@ -272,7 +203,7 @@ function route() {
   });
   document.title =
     "PKA Tools | " +
-    t({ entomology: "title", units: "navUnits", dates: "navDates" }[id]);
+    t({ entomology: "title", units: "navUnits" }[id]);
   menu(false);
 }
 el("tool-toggle").addEventListener("click", () => menu(el("tool-menu").hidden));
@@ -302,13 +233,8 @@ el("unitReset").addEventListener("click", () => {
   el("amount").value = 1;
   unitLabels();
 });
-["weekDate", "startDate", "endDate", "baseDate", "dayOffset"].forEach((id) =>
-  el(id).addEventListener("input", updateDates),
-);
-el("dateReset").addEventListener("click", resetDates);
 categoryLabels();
 unitLabels();
-resetDates();
 document.addEventListener("pka-language", () => {
   categoryLabels();
   const a = el("fromUnit").value,
@@ -317,7 +243,6 @@ document.addEventListener("pka-language", () => {
   el("fromUnit").value = a;
   el("toUnit").value = b;
   convert();
-  updateDates();
   updateNow();
   route();
 });
